@@ -400,6 +400,360 @@
       \true{nocite}
       \keyw{major}
     \endentry
+    \entry{luo2026merian}{misc}{maxbibnames=1,minbibnames=1}
+      \name{author}{65}{}{%
+        {{hash=fe504e54ccd4f7e0e4e6401c5de77b9c}{%
+           family={Luo},
+           familyi={L\bibinitperiod},
+           given={Yifei},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=f61edd75d67be287d5356b68644a94aa}{%
+           family={Leauthaud},
+           familyi={L\bibinitperiod},
+           given={Alexie},
+           giveni={A\bibinitperiod}}}%
+        {{hash=de4f40f58ec11067811bb3cfff116450}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Yifan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=835c358c99d5abe29afc188190c9d6d5}{%
+           family={Pan},
+           familyi={P\bibinitperiod},
+           given={Yue},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=fb8517680c611940af3f29d4171b4e5c}{%
+           family={Danieli},
+           familyi={D\bibinitperiod},
+           given={Shany},
+           giveni={S\bibinitperiod}}}%
+        {{hash=806ddb300b1047f625fa4adf13e00ba9}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Conghao},
+           giveni={C\bibinitperiod}}}%
+        {{hash=021a0c3f03a355961aefcfcbfd179304}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Jiaxuan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=06df9448ae7e9908ee1044c2ebc9affa}{%
+           family={Mintz},
+           familyi={M\bibinitperiod},
+           given={Abby},
+           giveni={A\bibinitperiod}}}%
+        {{hash=9791858d38163b9e77534590421a0f9c}{%
+           family={Greene},
+           familyi={G\bibinitperiod},
+           given={Jenny},
+           giveni={J\bibinitperiod}}}%
+        {{hash=b9cb4ea876bcfe9d30a0384c0422a46f}{%
+           family={Peter},
+           familyi={P\bibinitperiod},
+           given={Annika\bibnamedelimb H.\bibnamedelimi G.},
+           giveni={A\bibinitperiod\bibinitdelim H\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=199b0ece3d7057aa2dfe2a5cd09de324}{%
+           family={Blanco},
+           familyi={B\bibinitperiod},
+           given={Diana},
+           giveni={D\bibinitperiod}}}%
+        {{hash=aad981708c41165f42d6d48575813da1}{%
+           family={Cai},
+           familyi={C\bibinitperiod},
+           given={Zheng},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=f9b32c004bdac344c811dff9ab4c0496}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Xinjun},
+           giveni={X\bibinitperiod}}}%
+        {{hash=f300aafcc35c75152afb1a85de17d1e1}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Song},
+           giveni={S\bibinitperiod}}}%
+        {{hash=e710faffc6f193e84867f5779e09116a}{%
+           family={Kado-Fong},
+           familyi={K\bibinithyphendelim F\bibinitperiod},
+           given={Erin},
+           giveni={E\bibinitperiod}}}%
+        {{hash=470abf899b0a294c420cf74a9c441529}{%
+           family={Kelvin},
+           familyi={K\bibinitperiod},
+           given={Lee\bibnamedelima S.},
+           giveni={L\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=dbc20302a2076fc55584f8c8de575d05}{%
+           family={Lang},
+           familyi={L\bibinitperiod},
+           given={Dustin},
+           giveni={D\bibinitperiod}}}%
+        {{hash=f93debf0a815c210a9af7430e33ecf9f}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Mingyu},
+           giveni={M\bibinitperiod}}}%
+        {{hash=6dc31da551ff681d4e519fe8b1e0b995}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Ting\bibnamedelima S.},
+           giveni={T\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=8e6ed7eb29acdfdd792a1ec8064f690d}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Xiaojing},
+           giveni={X\bibinitperiod}}}%
+        {{hash=6bd4a3daf2ca26d6912505f2f25ed630}{%
+           family={Wick},
+           familyi={W\bibinitperiod},
+           given={Joseph},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f20682bd855b0c3f69de6ab756b27f62}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Xiaorui},
+           giveni={X\bibinitperiod}}}%
+        {{hash=a2003b4e36bdcf44a2e09f42bc46a3e8}{%
+           family={Aguilar},
+           familyi={A\bibinitperiod},
+           given={Jessica\bibnamedelima Nicole},
+           giveni={J\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=e70ecd17970a7ef74a3c22f8b45524ab}{%
+           family={Ahlen},
+           familyi={A\bibinitperiod},
+           given={Steven},
+           giveni={S\bibinitperiod}}}%
+        {{hash=63c2ea97924d3ae1e3e963cd66ba2b93}{%
+           family={Beutler},
+           familyi={B\bibinitperiod},
+           given={Florian},
+           giveni={F\bibinitperiod}}}%
+        {{hash=2eba8ba62ca937627bdc5ab4c533050f}{%
+           family={Bianchi},
+           familyi={B\bibinitperiod},
+           given={Davide},
+           giveni={D\bibinitperiod}}}%
+        {{hash=d423f545c47a8c65a465fcd5649bcbbc}{%
+           family={Brooks},
+           familyi={B\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=4ee53cf96d42910acb4a77c4b11ab9b3}{%
+           family={Chaussidon},
+           familyi={C\bibinitperiod},
+           given={Edmond},
+           giveni={E\bibinitperiod}}}%
+        {{hash=28144ed750e2dcd1bebf085dec98e322}{%
+           family={Claybaugh},
+           familyi={C\bibinitperiod},
+           given={Todd},
+           giveni={T\bibinitperiod}}}%
+        {{hash=29a8d7ddd7eb4ca252d9505efe6d162a}{%
+           family={Cuceu},
+           familyi={C\bibinitperiod},
+           given={Andrei},
+           giveni={A\bibinitperiod}}}%
+        {{hash=62350f66c11f702bb14a5209b27ae3b9}{%
+           family={Macorra},
+           familyi={M\bibinitperiod},
+           given={Axel},
+           giveni={A\bibinitperiod},
+           prefix={de\bibnamedelima la},
+           prefixi={d\bibinitperiod\bibinitdelim l\bibinitperiod}}}%
+        {{hash=3f811f0ab78bf1c2bb72de2563b6ce9f}{%
+           family={Dey},
+           familyi={D\bibinitperiod},
+           given={Biprateep},
+           giveni={B\bibinitperiod}}}%
+        {{hash=7b38a4be1c22fcb5eb9299512aff8f91}{%
+           family={Doel},
+           familyi={D\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod}}}%
+        {{hash=8a5cf20202c27e73408bd9f1ce188ce5}{%
+           family={Ferraro},
+           familyi={F\bibinitperiod},
+           given={Simone},
+           giveni={S\bibinitperiod}}}%
+        {{hash=aff9e8185b29ebb3fe1a25273c88723c}{%
+           family={Forero-Romero},
+           familyi={F\bibinithyphendelim R\bibinitperiod},
+           given={Jaime\bibnamedelima E.},
+           giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=2317de246c38d2822063ce28c9901930}{%
+           family={Gaztañaga},
+           familyi={G\bibinitperiod},
+           given={Enrique},
+           giveni={E\bibinitperiod}}}%
+        {{hash=b2e40194188ecdc9b3297cfb6bc04ca0}{%
+           family={Gontcho\bibnamedelimb A\bibnamedelima Gontcho},
+           familyi={G\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim G\bibinitperiod},
+           given={Satya},
+           giveni={S\bibinitperiod}}}%
+        {{hash=46589f54037e22176a562b1985af9adb}{%
+           family={Guy},
+           familyi={G\bibinitperiod},
+           given={Julien},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f10f696643a8f3333cae2be88d6d0707}{%
+           family={Hahn},
+           familyi={H\bibinitperiod},
+           given={ChangHoon},
+           giveni={C\bibinitperiod}}}%
+        {{hash=a6e9ed5b5033bd314b7bf9eee2a53059}{%
+           family={Juneau},
+           familyi={J\bibinitperiod},
+           given={Stephanie},
+           giveni={S\bibinitperiod}}}%
+        {{hash=acaa78c391817d703319a8b36e31def7}{%
+           family={Kremin},
+           familyi={K\bibinitperiod},
+           given={Anthony},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d1bdac4e941a3efd95a7310176a880d6}{%
+           family={Lahav},
+           familyi={L\bibinitperiod},
+           given={Ofer},
+           giveni={O\bibinitperiod}}}%
+        {{hash=4018422db266b40a880f6b7181e80a5e}{%
+           family={Landriau},
+           familyi={L\bibinitperiod},
+           given={Martin},
+           giveni={M\bibinitperiod}}}%
+        {{hash=4780cda92dc000c7dcaa332b77dad856}{%
+           family={Le\bibnamedelima Guillou},
+           familyi={L\bibinitperiod\bibinitdelim G\bibinitperiod},
+           given={Laurent},
+           giveni={L\bibinitperiod}}}%
+        {{hash=7b02cb66d6bad93e5c5fd698078ccef2}{%
+           family={Manera},
+           familyi={M\bibinitperiod},
+           given={Marc},
+           giveni={M\bibinitperiod}}}%
+        {{hash=28fd808a2a63815b31e8e91d58e209a3}{%
+           family={Meisner},
+           familyi={M\bibinitperiod},
+           given={Aaron},
+           giveni={A\bibinitperiod}}}%
+        {{hash=8161c87ab1a2dc499c20763563f06d65}{%
+           family={Miquel},
+           familyi={M\bibinitperiod},
+           given={Ramon},
+           giveni={R\bibinitperiod}}}%
+        {{hash=9bd823f7e6b9809b930c6cf7d4caea1e}{%
+           family={Moustakas},
+           familyi={M\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+        {{hash=a9e87284e378d6b5c33be6a4c86262e1}{%
+           family={Myers},
+           familyi={M\bibinitperiod},
+           given={Adam},
+           giveni={A\bibinitperiod}}}%
+        {{hash=898e29c6e1a0b58a74edd1d42b4af705}{%
+           family={Paillas},
+           familyi={P\bibinitperiod},
+           given={Enrique},
+           giveni={E\bibinitperiod}}}%
+        {{hash=43757799615e891efd6f5c7739975199}{%
+           family={Percival},
+           familyi={P\bibinitperiod},
+           given={Will},
+           giveni={W\bibinitperiod}}}%
+        {{hash=778ab26d267a8dc601291ff581250018}{%
+           family={Prada},
+           familyi={P\bibinitperiod},
+           given={Francisco},
+           giveni={F\bibinitperiod}}}%
+        {{hash=d9d75bb4881ffebd22a1ce8d3a38e348}{%
+           family={Pérez-Ràfols},
+           familyi={P\bibinithyphendelim R\bibinitperiod},
+           given={Ignasi},
+           giveni={I\bibinitperiod}}}%
+        {{hash=28760b8165bda823c2bbcda2cd541a66}{%
+           family={Ravoux},
+           familyi={R\bibinitperiod},
+           given={Corentin},
+           giveni={C\bibinitperiod}}}%
+        {{hash=2aa7f2ba16fbdf5eb7d47a4411f996a6}{%
+           family={Rossi},
+           familyi={R\bibinitperiod},
+           given={Graziano},
+           giveni={G\bibinitperiod}}}%
+        {{hash=472d51cf1532a2fddc92bb745e35f2d3}{%
+           family={Ruggeri},
+           familyi={R\bibinitperiod},
+           given={Rossana},
+           giveni={R\bibinitperiod}}}%
+        {{hash=82a3d8dd47cf4ccda90c1158b391c9aa}{%
+           family={Samushia},
+           familyi={S\bibinitperiod},
+           given={Lado},
+           giveni={L\bibinitperiod}}}%
+        {{hash=ab145f7045e90437c7f1138c9a692b86}{%
+           family={Sanchez},
+           familyi={S\bibinitperiod},
+           given={Eusebio},
+           giveni={E\bibinitperiod}}}%
+        {{hash=ad3bbc5844a96be993fa594bb06d3eaa}{%
+           family={Saulder},
+           familyi={S\bibinitperiod},
+           given={Christoph},
+           giveni={C\bibinitperiod}}}%
+        {{hash=40155b0ee6d91ae6debb1ee223c8d4d8}{%
+           family={Schlegel},
+           familyi={S\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+        {{hash=3880a2c6098639072d7e95fbcd958c5a}{%
+           family={Siudek},
+           familyi={S\bibinitperiod},
+           given={Małgorzata},
+           giveni={M\bibinitperiod}}}%
+        {{hash=371efc1eb88f6bd9ab4d99dd15f2315d}{%
+           family={Tarlé},
+           familyi={T\bibinitperiod},
+           given={Gregory},
+           giveni={G\bibinitperiod}}}%
+        {{hash=cf5dcb29699d52e2dfad666d9129632e}{%
+           family={Weaver},
+           familyi={W\bibinitperiod},
+           given={Benjamin\bibnamedelima Alan},
+           giveni={B\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=9239c770ac5bb7101d8d425d6712295b}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Rongpu},
+           giveni={R\bibinitperiod}}}%
+        {{hash=c2f14c9b77e7fab41092e2927df34274}{%
+           family={Zou},
+           familyi={Z\bibinitperiod},
+           given={Hu},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{01871a21ff8b138cce2f8d9602a9f470}
+      \strng{fullhash}{0d55de37c38fee53f9046f634e93dbf7}
+      \strng{bibnamehash}{01871a21ff8b138cce2f8d9602a9f470}
+      \strng{authorbibnamehash}{01871a21ff8b138cce2f8d9602a9f470}
+      \strng{authornamehash}{01871a21ff8b138cce2f8d9602a9f470}
+      \strng{authorfullhash}{0d55de37c38fee53f9046f634e93dbf7}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{7}
+      \field{eprintclass}{astro-ph.GA}
+      \field{eprinttype}{arxiv}
+      \field{month}{12}
+      \field{title}{The Merian Survey: Photometric Redshifts for Star-forming Dwarf Galaxies}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \true{nocite}
+      \verb{eprint}
+      \verb 2612.11958
+      \endverb
+      \keyw{contributing}
+    \endentry
     \entry{zhou_prep_nocluster1}{misc}{}
       \true{moreauthor}
       \true{morelabelname}
@@ -899,6 +1253,7 @@
       \strng{authorbibnamehash}{01871a21ff8b138cce2f8d9602a9f470}
       \strng{authornamehash}{01871a21ff8b138cce2f8d9602a9f470}
       \strng{authorfullhash}{df68a0e3df0a819da3fc210a0fade8a0}
+      \field{extraname}{2}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
