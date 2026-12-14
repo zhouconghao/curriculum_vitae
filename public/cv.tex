@@ -1,35 +1,135 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Classicthesis-Styled CV
-% LaTeX Template
-% Version 1.0 (22/2/13)
-%
-% This template has been downloaded from:
-% http://www.LaTeXTemplates.com
-%
-% Original author:
-% Alessandro Plasmati
-%
-% License:
-% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 %----------------------------------------------------------------------------------------
-%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%	Curriculum vitae of Conghao Zhou
+%
+%	Compact layout in the style of the classic res.cls CVs. Section titles are in small
+%	caps in a narrow left column, each entry starts beside them with its date flush right,
+%	and the type is Times at 10pt on A4. The text block is the right-hand column, and the
+%	section titles sit in the (reversed) margin.
+%
+%	Builds
+%	  public/cv.tex           public CV (cv.pdf, served on zch.info), no papers in prep
+%	  private/cv_private.tex  defines \ShowInPrep, shows papers in preparation
+%	  private/cv_ipmu.tex     also defines \Citizenship
+%	  private/cv_nhfp.tex     defines \NHFPBuild, 12pt on letter paper with 1in margins
 %----------------------------------------------------------------------------------------
 
-
-\documentclass{scrartcl}
-
-\usepackage[left=2.5cm,right=2.5cm,top=1.5cm,bottom=2.5cm]{geometry}
-% NHFP build (cv_nhfp.tex defines \NHFPBuild): the AO requires every material in at least
-% 12pt on 8.5x11in paper with 1in margins; the left margin leaves room for the date
-% marginpars so that no ink lands within 1in of the paper edge (72+10+133pt = left margin).
+% NHFP build (cv_nhfp.tex defines \NHFPBuild). The AO requires every material in at least
+% 12pt on 8.5x11in paper with 1in margins.
 \ifdefined\NHFPBuild
-  \KOMAoptions{fontsize=12pt}
-  % (the matching \geometry call is issued after classicthesis loads, since
-  %  classicthesis overrides the text block with \areaset at load time)
+  \documentclass[12pt,letterpaper]{article}
+\else
+  \documentclass[10pt,a4paper]{article}
 \fi
+
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath} % Times
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{enumitem}
+
+%----------------------------------------------------------------------------------------
+%	PAGE LAYOUT
+%	The same margin on all four sides of the paper. Inside it, section titles take the
+%	first \cvheadwidth, then a gap of \cvheadsep, then the entries.
+%----------------------------------------------------------------------------------------
+
+\newlength{\cvmargin}
+\newlength{\cvheadwidth}
+\newlength{\cvheadsep}
+\ifdefined\NHFPBuild
+  \setlength{\cvmargin}{1in}\setlength{\cvheadwidth}{1.35in}\setlength{\cvheadsep}{0.1in}
+\else
+  \setlength{\cvmargin}{2.2cm}\setlength{\cvheadwidth}{2.95cm}\setlength{\cvheadsep}{0.25cm}
+\fi
+\newlength{\cvheadtotal}\setlength{\cvheadtotal}{\dimexpr\cvheadwidth+\cvheadsep\relax}
+\newlength{\cvleft}\setlength{\cvleft}{\dimexpr\cvmargin+\cvheadtotal\relax}
+% The NHFP build keeps the descenders of the last line out of the bottom inch as well
+\newlength{\cvbottom}
+\ifdefined\NHFPBuild
+  \setlength{\cvbottom}{\dimexpr\cvmargin+6pt\relax}
+\else
+  \setlength{\cvbottom}{\cvmargin}
+\fi
+\usepackage{geometry}
+\geometry{top=\cvmargin, bottom=\cvbottom, right=\cvmargin, left=\cvleft,
+          marginparwidth=\cvheadwidth, marginparsep=\cvheadsep}
+\reversemarginpar
+\setlength{\marginparpush}{2pt}
+\setlength{\parindent}{0pt}
+% A little stretch between paragraphs, which the ragged bottom never shows. Without any,
+% TeX finds no acceptable page break inside a list and moves the whole list to the next page.
+\setlength{\parskip}{0pt plus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+
+% Page numbers as "1 of 3", centred on the paper. The NHFP build has none, as before.
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhfoffset[L]{\cvheadtotal}
+\cfoot{\thepage\ of \pageref*{LastPage}}
+\ifdefined\NHFPBuild\pagestyle{empty}\else\pagestyle{fancy}\fi
+
+% The smaller type used for notes, which the NHFP build keeps at full size
+\ifdefined\NHFPBuild
+  \newcommand*{\cvsmall}{\normalsize}
+\else
+  \newcommand*{\cvsmall}{\footnotesize}
+\fi
+
+%----------------------------------------------------------------------------------------
+%	SECTIONS AND ENTRIES
+%----------------------------------------------------------------------------------------
+
+% A section title waits in \cvpendinghead until the first entry of the section starts and
+% then goes into the left column beside it. It is set as a marginpar, so that if a section
+% were ever shorter than the title of the next one, LaTeX would move that title down
+% (with a "Marginpar moved" warning) instead of printing the two over each other.
+\newcommand*{\cvheadfont}{\normalsize\scshape\raggedright\hyphenpenalty=10000\relax}
+\newcommand*{\cvpendinghead}{}
+\newlength{\cvsectionskip}\setlength{\cvsectionskip}{7pt plus 2pt}
+% \cvsection[n]{Title} keeps the title and the first n lines on one page (default 4)
+\newcommand{\cvsection}[2][4]{%
+  \par\addvspace{\cvsectionskip}\needspace{#1\baselineskip}%
+  \gdef\cvpendinghead{#2}}
+\newcommand{\cvflushhead}{%
+  \ifdefempty{\cvpendinghead}{}{%
+    \marginpar{\cvheadfont\cvpendinghead}%
+    \global\let\cvpendinghead\empty}}
+% Starts a paragraph of the current section, beside the section title if it is the first
+\newcommand{\cvstart}{\ifvmode\noindent\fi\cvflushhead}
+
+% \cventry{text}{date} sets the text with the date flush right on its last line, or on a
+% line of its own if the two do not fit together (the TeXbook trick for right-aligned
+% signatures). The date is never split.
+\newcommand{\cventry}[2]{%
+  \cvstart#1%
+  \ifblank{#2}{\par}{%
+    \unskip\nobreak\hfil\penalty50\hskip1.5em\hbox{}\nobreak\hfil\mbox{#2}%
+    {\parfillskip=0pt\par}}}
+% \cvline{text} is a further line of the same entry (thesis, advisor, talk title)
+\newcommand{\cvline}[1]{\par\nopagebreak\noindent#1\par}
+% A little room after an entry of more than one line
+\newcommand{\cvgap}{\par\addvspace{3pt plus 1pt}}
+% \cvtitled{text}{date}{title} is an entry with an italic title on the next line
+\newcommand{\cvtitled}[3]{\cventry{#1}{#2}\cvline{\textit{#3}}\cvgap}
+% Separator for lists of keywords, where a line may break after the dot
+\newcommand*{\cvdot}{\unskip\nobreak\hskip0.6em\textperiodcentered\hskip0.6em\ignorespaces}
+
+% The name, with a rule across the full width, title column included
+\newcommand{\cvname}[1]{%
+  \noindent\hspace*{-\cvheadtotal}{\Large\bfseries #1}\par
+  \vspace{3pt}%
+  \noindent\hspace*{-\cvheadtotal}\rule{\dimexpr\linewidth+\cvheadtotal\relax}{0.4pt}\par
+  \vspace{2pt}}
+
+% Shown only by builds that set \Citizenship (private/cv_ipmu.tex). The public CV omits it.
+\ifdefvoid{\Citizenship}
+  {\newcommand*{\cvcitizenshiprow}{}}
+  {\newcommand*{\cvcitizenshiprow}{\\\textit{citizenship} & \Citizenship}}
 
 %----------------------------------------------------------------------------------------
 %	PUBLICATION LISTS: rendered from publications.bib by biblatex + biber
@@ -63,7 +163,7 @@
   }
 }
 
-% Authors as "C. Zhou, M.A. Troxel et al." in small caps, with my own name in bold
+% Authors as "C. Zhou, M.A. Troxel et al.", with my own name in bold
 \DeclareNameAlias{default}{given-family}
 \renewcommand*{\bibinitdelim}{}
 \DeclareDelimFormat{finalnamedelim}{\addcomma\space}
@@ -72,26 +172,24 @@
 \newcommand*{\ifmyname}{%
   \ifboolexpr{ test {\ifdefstring{\namepartfamily}{Zhou}} and
                ( test {\ifdefstring{\namepartgiven}{Conghao}} or test {\ifdefstring{\namepartgiven}{C.}} ) }}
-% (the old-style-figure Palatino cut has no bold small caps, so take them from plain Palatino)
-\newcommand*{\mkmyname}[1]{{\fontfamily{ppl}\selectfont\textbf{#1}}}
-% Students I advised get a dagger: put `author+an = {<author number>=student}` in their entry
+% Students I advised get a dagger. Put `author+an = {<author number>=student}` in their entry.
 \renewcommand*{\mkbibcompletename}[1]{%
-  \textsc{\ifmyname{\mkmyname{#1}}{#1}}\ifitemannotation{student}{\textsuperscript{\dag}}{}}
-% Dagger legend, between heading and entries; prints once, under the first list that requests it
+  \ifmyname{\textbf{#1}}{#1}\ifitemannotation{student}{\textsuperscript{\dag}}{}}
+% The dagger key goes in the title column, under the title of the first list that asks for it
 \newtoggle{advnoteprinted}
 \defbibnote{advisees}{\iftoggle{advnoteprinted}{}{\global\toggletrue{advnoteprinted}%
-  \par\noindent% flush left, aligned with the section heading
-  \small\textsuperscript{\dag}\,\textsc{student advised or co-advised}}}
+  \gappto\cvpendinghead{\par\vspace{3pt}\normalfont\cvsmall
+    \textsuperscript{\dag}\,student advised or co-advised}}}
 
-% Entry layout:  Title
-%                <linked venue> [arXiv], note
-%                Authors
+% Entry layout, run in as in the classic CVs
+%   Authors, Title in italics. <linked venue> [arXiv], note.
 \DeclareFieldFormat*{title}{#1}
+\DeclareFieldFormat{cvtitle}{\mkbibemph{#1}}
 \DeclareFieldFormat{note}{\mkbibemph{#1}}
 \DeclareFieldFormat{addendum}{\mkbibemph{#1}} % like note, but only on the private CV
 \DefineBibliographyStrings{english}{inpreparation = {in prep\adddot}}
 \renewcommand*{\newunitpunct}{\addcomma\space}
-\renewcommand*{\finentrypunct}{}
+\renewcommand*{\finentrypunct}{\addperiod}
 
 % Venue text: "Phys. Rev. D 110, 103508 (2024)", "arXiv:2606.21141 (2026)" or "LSST Technote SITCOMTN-165 (2025)"
 \newbibmacro*{cv:venue:text}{%
@@ -121,12 +219,29 @@
     {\setunit{\addspace}%
      \printtext[brackets]{\href{https://arxiv.org/abs/\thefield{eprint}}{arXiv:\thefield{eprint}}}}}
 
+% Is there a venue yet? Papers in preparation have none.
+\newcommand*{\ifnovenue}{%
+  \ifboolexpr{ test {\iffieldundef{journaltitle}} and test {\iffieldundef{eprint}} and test {\iffieldundef{type}} }}
+
+% The arXiv number inside the box of the journal reference
+\newbibmacro*{cv:arxiv:inline}{%
+  \ifboolexpr{ test {\iffieldundef{eprint}} or test {\iffieldundef{journaltitle}} or
+               test {\iffieldequalstr{journaltitle}{arXiv e-prints}} }
+    {}
+    {\space[\href{https://arxiv.org/abs/\thefield{eprint}}{arXiv:\thefield{eprint}}]}}
+
+% A line may end just before the journal reference without stretching its spaces
+% (the two fils cancel when it does not)
+\newcommand*{\cvbreak}{\hskip0pt plus 1fil\penalty0\hskip0pt plus -1fil\relax}
+
+% The journal reference and its arXiv number are boxed, so they are never split across
+% two lines. When they do not fit on the line, they start the next one.
 \newbibmacro*{cv:venue}{%
-  \ifboolexpr{ test {\iffieldundef{journaltitle}} and test {\iffieldundef{eprint}} and test {\iffieldundef{type}} }
+  \ifnovenue
     {\ifboolexpr{ test {\ifdef{\ShowInPrep}} and not test {\iffieldundef{url}} }% private build: link the draft
        {\printtext{\href{\thefield{url}}{draft}}}{}}
-    {\printtext{\usebibmacro{cv:link}{\usebibmacro{cv:venue:text}}}}%
-  \usebibmacro{cv:arxiv}%
+    {\printtext{\cvbreak\mbox{\usebibmacro{cv:link}{\usebibmacro{cv:venue:text}}%
+       \usebibmacro{cv:arxiv:inline}}}}%
   \newunit
   % "in prep." would be redundant inside the private build's "Papers in Preparation" section
   \ifboolexpr{ test {\ifdef{\ShowInPrep}} and test {\iffieldequalstr{pubstate}{inpreparation}} }
@@ -134,27 +249,31 @@
     {\printfield{pubstate}}}
 
 \newbibmacro*{cv:entry}{%
-  \printfield{title}%
-  \setunit{\newline}% journal and arXiv on their own line, so the reference never splits
+  \printnames{author}%
+  \setunit{\addcomma\space}%
+  \printtext[cvtitle]{\printfield{title}}%
+  \ifnovenue{\setunit{\addcomma\space}}{\setunit{\addperiod\space}}%
   \usebibmacro{cv:venue}%
   \newunit
   \printfield{note}%
   \ifdef{\ShowInPrep}{\newunit\printfield{addendum}}{}% private-only note (e.g. "draft")
-  \setunit{\newline}%
-  \printnames{author}%
   \finentry}
 \newcommand*{\cvdriver}[1]{\DeclareBibliographyDriver{#1}{\usebibmacro{cv:entry}}}
 \forcsvlist{\cvdriver}{article,misc,online,report,unpublished,inproceedings,book,thesis}
 
-% Each list is a numbered list, one paper per item, under a heading that never
-% gets stranded at the bottom of a page
+% Each list is a numbered list, one paper per item, kept on one page, with the list title
+% in the left column beside the first item
 \defbibenvironment{cvpubs}
-  {\begin{enumerate}\setlength{\itemsep}{0.45em}}
+  {\begin{enumerate}[label=\arabic*., align=right, labelwidth=1.3em, labelsep=0.45em,
+                     leftmargin=1.75em, itemsep=2pt plus 1pt, topsep=0pt, partopsep=0pt, parsep=0pt]}
   {\end{enumerate}}
-  {\item}
-\renewcommand*{\bibfont}{\footnotesize}
-\usepackage{needspace}
-\defbibheading{cvpubs}{\needspace{6\baselineskip}\spacedlowsmallcaps{#1}\vspace{0.2em}}
+  {\item\leavevmode\cvflushhead}
+\renewcommand*{\bibfont}{\normalsize\interlinepenalty=10000\relax}
+% NHFP build, ragged right so that no line runs into the 1in margin
+\ifdefined\NHFPBuild
+  \renewcommand*{\bibfont}{\normalsize\raggedright\emergencystretch 3em\interlinepenalty=10000\relax}
+\fi
+\defbibheading{cvpubs}{\cvsection[6]{#1}}
 % Papers in preparation (pubstate = {inpreparation}) stay in publications.bib.
 % Public build (cv.tex -> cv.pdf, served on zch.info): papers in preparation are hidden.
 % Private build (cv_private.tex -> cv_private.pdf, for applications): they appear in their own
@@ -177,57 +296,9 @@
 
 %----------------------------------------------------------------------------------------
 
-\reversemarginpar % Move the margin to the left of the page 
-
-\newcommand{\MarginText}[1]{\marginpar{\raggedleft\itshape\small#1}} % New command defining the margin text style
-
-\usepackage[nochapters]{classicthesis} % Use the classicthesis style for the style of the document
-\usepackage[LabelsAligned]{currvita} % Use the currvita style for the layout of the document
-
-% Section titles: larger and always flush with the text block (no paragraph indent)
-\let\origspacedlowsmallcaps\spacedlowsmallcaps
-\renewcommand{\spacedlowsmallcaps}[1]{\noindent{\large\origspacedlowsmallcaps{#1}}}
-
-\renewcommand{\cvheadingfont}{\LARGE\color{RoyalBlue}} % Font color of your name at the top
-
-\AtBeginDocument{\setlength{\marginparwidth}{82pt}} % Wide enough for "apr.2022--may.2025" on one line
-
-\usepackage{hyperref} % Required for adding links	and customizing them
-\hypersetup{colorlinks, breaklinks, urlcolor=RoyalBlue, linkcolor=RoyalBlue} % Set link colors
-
-\newlength{\datebox}\settowidth{\datebox}{Spring 2011} % Set the width of the date box in each block
-
-\newcommand{\NewEntry}[3]{\noindent\hangindent=2em\hangafter=0 \parbox{\datebox}{\small \textit{#1}}\hspace{1.5em} #2 #3 % Define a command for each new block - change spacing and font sizes here: #1 is the left margin, #2 is the italic date field and #3 is the position/employer/location field
-\vspace{0.5em}} % Add some white space after each new entry
-
-\newcommand{\School}[1]{\noindent\hangindent=2em\hangafter=0 #1  % Define a command for each new block - change spacing and font sizes here: #1 is the left margin, #2 is the italic date field and #3 is the position/employer/location field
-\vspace{0.5em}} % Add some white space after each new entry
-
-\newcommand{\others}[1]{\noindent\hangindent=2em\hangafter=0 \small #1  % Define a command for each new block - change spacing and font sizes here: #1 is the left margin, #2 is the italic date field and #3 is the position/employer/location field
-\vspace{0.5em}} % Add some white space after each new entry
-
-
-\newcommand{\Description}[1]{{\interlinepenalty=10000\hangindent=2em\hangafter=0\noindent\raggedright\footnotesize{#1}\par}\normalsize\vspace{1em}} % Define a command for descriptions of each entry - change spacing and font sizes here (interlinepenalty keeps each entry on one page)
-
-\newcommand{\Address}[1]{\hangindent=2em\hangafter=0\noindent \footnotesize{#1}\par\normalsize\vspace{1em}} % Define a command for descriptions of each entry - change spacing and font sizes here
-
-% NHFP build: nothing below 12pt, so drop every \small/\footnotesize from the templates above
-\ifdefined\NHFPBuild
-  % left = 1in + marginparsep + marginparwidth; margin dates must stay >= 1in from the edge.
-  % At 68pt the longest dates (apr.2022--may.2025) wrap after the en-dash.
-  \geometry{letterpaper,top=1in,bottom=1in,right=1in,left=150pt,marginparwidth=68pt,marginparsep=10pt}
-  \renewcommand*{\bibfont}{\normalsize\raggedright\emergencystretch 3em} % wrap, don't overflow into the 1in margin
-  \renewcommand{\MarginText}[1]{\marginpar{\raggedleft\itshape#1}}
-  \renewcommand{\NewEntry}[3]{\noindent\hangindent=2em\hangafter=0 \parbox{\datebox}{\textit{#1}}\hspace{1.5em} #2 #3
-  \vspace{0.5em}}
-  \renewcommand{\others}[1]{\noindent\hangindent=2em\hangafter=0 #1
-  \vspace{0.5em}}
-  \renewcommand{\Description}[1]{{\interlinepenalty=10000\hangindent=2em\hangafter=0\noindent\raggedright{#1}\par}\vspace{1em}}
-  \renewcommand{\Address}[1]{\hangindent=2em\hangafter=0\noindent {#1}\par\vspace{1em}}
-  \defbibnote{advisees}{\iftoggle{advnoteprinted}{}{\global\toggletrue{advnoteprinted}%
-    \par\noindent\textsuperscript{\dag}\,\textsc{student advised or co-advised}}}
-  \AtBeginDocument{\setlength{\marginparwidth}{68pt}}
-\fi
+\usepackage{hyperref} % Required for adding links and customizing them
+\definecolor{cvlink}{rgb}{0,0,0.5}
+\hypersetup{colorlinks, breaklinks, urlcolor=cvlink, linkcolor=cvlink} % Set link colors
 
 %----------------------------------------------------------------------------------------
 
@@ -235,327 +306,190 @@
 
 \nocite{*} % every entry in publications.bib goes into the CV
 
-\thispagestyle{empty} % Stop the page count at the bottom of the first page
-
-\pagenumbering{gobble}
-
 %----------------------------------------------------------------------------------------
-%	NAME AND CONTACT INFORMATION SECTION
+%	NAME AND CONTACT INFORMATION
 %----------------------------------------------------------------------------------------
 
-\begin{cv}{\spacedallcaps{Zhou, Conghao}}\vspace{1.5em} % Your name
-
-
-
-    \Address{UC Santa Cruz\\Physics Department\\1156 High Street\\Santa Cruz, CA 95064} % Goal text
-
-
-    % \NewEntry{}{\textit{Born in Canada,}}{20 November 1987} % Birthplace and date
-    \noindent\spacedlowsmallcaps{CONTACT}\vspace{0.5em} % Personal information heading
-
-    \NewEntry{email}{\href{mailto:zhou.conghao@ucsc.edu}{zhou.conghao@ucsc.edu}} % Email address
-
-    \NewEntry{website}{\href{http://zch.info}{https://zch.info}} % Personal website
-
-    % Shown only by builds that set \Citizenship (private/cv_ipmu.tex); the public CV omits it
-    \ifdefvoid{\Citizenship}{}{\NewEntry{citizenship}{\Citizenship}}
-
-    % \NewEntry{phone}{(H) +1 (000) 111 1111\ \ $\cdotp$\ \ (M) +1 (000) 111 1112} % Phone number(s)
-
-    \vspace{1em} % Extra white space between the personal information section and goal
-
-    \noindent\spacedlowsmallcaps{Research Interests}\vspace{1em} % Goal heading, could be used for a quotation or short profile instead
-
-    \Description{\MarginText{}dark matter\ \ $\cdotp$\ \ gravitational lensing\ \ $\cdotp$\ \ galaxy clusters \ \ $\cdotp$\ large scale structure \ \ \ shear calibration \ \ $\cdotp$\ \ image simulation }
-
-
-
-    %----------------------------------------------------------------------------------------
-    %	WORK EXPERIENCE
-    %----------------------------------------------------------------------------------------
-
-    % \noindent\spacedlowsmallcaps{Work Experience}\vspace{1em}
-
-    % \NewEntry{2012--Present}{1\textsuperscript{st} Year Analyst, \textsc{Lehman Brothers}}
-
-    % \Description{\MarginText{Lehman Brothers}Developed spreadsheets for risk analysis on exotic derivatives on a wide array of commodities (ags, oils, precious and base metals), managed blotter and secondary trades on structured notes, liaised with Middle Office, Sales and Structuring for bookkeeping. \\ Reference: John \textsc{McDonald}\ \ $\cdotp$\ \ +1 (000) 111 1111\ \ $\cdotp$\ \ \href{mailto:john@lehman.com}{john@lehman.com}}
-
-    % %------------------------------------------------
-
-    % \NewEntry{2010--2011}{Summer Intern, \textsc{Initech Inc}  --- Chicago}
-
-    % \Description{\MarginText{Initech Inc}Rated "truly distinctive" for Analytical Skills and Teamwork. \\ Reference: Bill \textsc{Lumbergh}\ \ +1 (000) 111 1111\ \ $\cdotp$\ \ \href{mailto:bill@initech.com}{bill@initech.com}}
-
-    % %------------------------------------------------
-
-    % \NewEntry{Jan-Mar 2011}{Computer Technician, \textsc{Buy More} --- Burbank}
-
-    % \Description{\MarginText{Buy More}Worked in the Nerd Herd and helped to solve computer problems by asking customers to turn their computers off and on again. \\ Reference: Big \textsc{Mike}\ \ +1 (000) 111 1111\ \ $\cdotp$\ \ \href{mailto:mike@buymore.com}{mike@buymore.com}}
-
-    % %------------------------------------------------
-
-    % \vspace{1em} % Extra space between major sections
-
-    %----------------------------------------------------------------------------------------
-    %	EDUCATION
-    %----------------------------------------------------------------------------------------
-
-    \spacedlowsmallcaps{Education}\vspace{1em}
-
-    \School{University of California, Santa Cruz} \newline
-    \Description{\MarginText{Expected 2027}Ph.D. in Physics \newline
-        Thesis: \textit{No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}\newline
-        Advisors: \textsc{Tesla E. Jeltema, Alexie S. Leauthaud}}
-
-
-    \School{Duke University} \newline
-    \Description{\MarginText{2020}B.A. in Physics with Highest Distinction\ \  \newline
-        Thesis: \textit{Intrinsic Alignment of redMaPPer Clusters in the Dark Energy
-            Survey}\newline
-        % Description: This thesis explored the idea that money has been the cause of untold anguish and suffering in the world. I found that it has, in fact, not.\newline
-        Advisor: \textsc{Michael A. Troxel}}
-
-    %------------------------------------------------
-
-
-
-    % \NewEntry{2020-Present}{The University of California, Santa Cruz}
-
-    % \Description{\MarginText{Bachelor of Business Studies}GPA: 7.5\ \ $\cdotp$\ \ \textit{Commerce Specialization}\ \ $\cdotp$\ \ School: Business and Administration\newline
-    % Description: This degree focussed heavily on important things such as personnel management and mundane paperwork.}
-
-
-    %------------------------------------------------
-
-    \vspace{1em} % Extra space between major sections
-
-    %----------------------------------------------------------------------------------------
-    %	PUBLICATIONS
-    %----------------------------------------------------------------------------------------
-    \printbibliography[keyword=major, check=noprep, heading=cvpubs, env=cvpubs, prenote=advisees,
-                       title={Science Publications with Major Contributions}]
-
-    \printbibliography[keyword=technical, check=noprep, heading=cvpubs, env=cvpubs,
-                       title={Technical Publications with Major Contributions}]
-
-    \ifdef{\ShowInPrep}{% private build only; the public CV hides papers in preparation
-    \printbibliography[check=onlyprep, heading=cvpubs, env=cvpubs, prenote=advisees,
-                       title={Science Publications in Preparation}]}{}
-
-    \printbibliography[keyword=contributing, check=noprep, heading=cvpubs, env=cvpubs,
-                       title={Contributing Author Science Publications}]
-
-    \printbibliography[keyword=methodology, check=noprep, heading=cvpubs, env=cvpubs,
-                       title={Contributing Author Methodology Publications}]
-
-    \vspace{1em} % Extra space between major sections
-
-    %----------------------------------------------------------------------------------------
-    %	FUNDING
-    %----------------------------------------------------------------------------------------
-
-    \needspace{4\baselineskip} % keep the heading with its entry
-    \spacedlowsmallcaps{Competitive Funding}\vspace{1em}
-
-    \Description{\MarginText{2026--2027}\textbf{Chancellor's Dissertation Year Fellowship}, UC Santa Cruz, \$33,000}
-    \Description{\MarginText{2020}\textbf{Rodney I. McCormick Award}, Duke University, \$1,500}
-
-    \vspace{1em} % Extra space between major sections
-
-    \spacedlowsmallcaps{Talks}\vspace{1em}
-
-    \Description{\MarginText{nov. 2026}\textbf{KIPAC, Stanford University and SLAC}, Tea Talk\newline
-        \textit{No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}}
-    \Description{\MarginText{oct. 2026}\textbf{Kavli IPMU, University of Tokyo}, Astro Seminar\newline
-        \textit{No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}}
-    \Description{\MarginText{aug. 2026}\textbf{Tsinghua University}, Department of Astronomy Seminar\newline
-        \textit{No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}}
-    \Description{\MarginText{jul. 2026}\textbf{Tsung-Dao Lee Institute}, Astronomy Seminar\newline
-        \textit{No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}}
-    \Description{\MarginText{jul. 2026}\textbf{Shanghai Jiao Tong University}, Department of Astronomy Seminar\newline
-        \textit{No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}}
-    \Description{\MarginText{may 2026}\textbf{South Pole Telescope Collaboration}, Cluster Working Group Meeting\newline
-        \textit{No Cluster Left Behind: Joint Mass Calibration for DES and SPT Clusters}}
-    \Description{\MarginText{dec. 2024}\textbf{University of Arizona}, Theoretical Astrophysics and Cosmology Seminar\newline
-        \textit{Cluster Cosmology: Pixel to Object, CMB to Stellar Mass}}
-    \Description{\MarginText{nov. 2024}\textbf{University of California, Davis}, Cosmology Seminar\newline
-        \textit{Optical Cluster Cosmology: Selection to IA, Pixel to Object}}
-    \Description{\MarginText{apr. 2024}\textbf{CMB-S4 Collaboration}, Cluster AWG Meeting\newline
-        \textit{Calibrating Optical Selection Bias with Multiwavelength Data}}
-    \Description{\MarginText{mar. 2024}\textbf{Brown University}, Center for the Fundamental Physics of the Universe Seminar\newline
-        \textit{Cluster Cosmology Beyond Richness}}
-    \Description{\MarginText{mar. 2024}\textbf{University of Pennsylvania}, Journal Club\newline
-        \textit{Response Clustering Bias}}
-    \Description{\MarginText{oct. 2023}\textbf{Tsinghua University}, Cosmology Seminar\newline
-        \textit{Intrinsic Alignment in DES Y1 redMaPPer Clusters}}
-    \Description{\MarginText{oct. 2023}\textbf{Stony Brook University \& Brookhaven National Lab}, Cosmology Seminar\newline
-        \textit{Constraining Optical Selection Bias in Cluster Lensing w/ Multiwavelength Data}}
-
-    \needspace{5\baselineskip} % keep the heading with its entry
-    \spacedlowsmallcaps{Awarded Telescope Time}\vspace{1em}
-
-    \Description{\MarginText{2027A}\textbf{W. M. Keck Observatory}, KCWI, 2 half nights, Co-I (PI A. Leauthaud)\newline
-        \textit{Resolving the Origin and Feedback of Bright Clumps in Merian Dwarf Galaxies}}
-
-    \needspace{6\baselineskip} % keep the heading with its entries
-    \spacedlowsmallcaps{Observing Experience}\vspace{1em}
-
-    \Description{\MarginText{10.5  effective nights}Dark Energy Spectroscopic Instrument, Mayall 4m at Kitt Peak}
-    \Description{\MarginText{3  nights}DECaLS Intermediate Band Imaging Survey, Blanco 4m at CTIO}
-
-
-
-    %------------------------------------------------
-
-    % \vspace{1em} % Extra space between major sections
-
-    %----------------------------------------------------------------------------------------
-    %	COMPUTER SKILLS
-    %----------------------------------------------------------------------------------------
-
-
-    % \spacedlowsmallcaps{Student Mentored}\vspace{1em}
-
-    % \Description{\MarginText{jan. 2023}APS Conference for Undergraduate Women in Physics at UC Santa Cruz Local Organizing Committee}
-
-    % \School{Science Internship Program} \newline
-    % \Description{\MarginText{2022 Summer}In this program, I will work with a group of high school students on the Dark Energy Survey Y6 Modeling Choice for 8 Weeks}
-
-    % \School{UC Santa Cruz SPS Mentor} \newline
-    % \Description{\MarginText{2022 Spring}I am mentoring UC Santa Cruz undergraduate Neil Goswami on graduate school application and research topic choice}
-
-    %------------------------------------------------
-
-    \vspace{1em} % Extra space between major sections
-
-    %----------------------------------------------------------------------------------------
-    %	OTHER INFORMATION
-    %----------------------------------------------------------------------------------------
-    % \pagebreak
-
-    %----------------------------------------------------------------------------------------
-
-    % \spacedlowsmallcaps{Mentoring}\vspace{1em}
-
-    % \Description{\MarginText{Summer 2022} Tian Xie. Then high school. Now }
-    % \Description{\MarginText{oct. 2023}Joint Stony Brook University/ Brookhaven National Lab Cosmology Seminar}
-
-    \needspace{6\baselineskip} % keep the heading with its entries
-    \spacedlowsmallcaps{Science Collaborations}\vspace{1em}
-
-    \Description{\MarginText{2026--present}Roman Science Collaboration}
-    \Description{\MarginText{2024--present}Rubin Observatory Commissioning, In-Kind Contributor}
-    \Description{\MarginText{2023--present}LSST Galaxies Science Collaboration}
-    \Description{\MarginText{2023--present}LSST Informatics \& Statistics Science Collaboration}
-    \Description{\MarginText{2020--present}LSST Dark Energy Science Collaboration, Full Member since 2024}
-    \Description{\MarginText{2020--present}Dark Energy Spectroscopic Instrument, Sponsored Member}
-    \Description{\MarginText{2018--present}Dark Energy Survey, Student Member}
-
-    \vspace{1em}
-
-    \needspace{7\baselineskip} % keep this short section on one page
-    \spacedlowsmallcaps{Professional Societies}\vspace{1em}
-
-    \Description{\MarginText{2026--present}Sigma Xi, Member}
-    \Description{\MarginText{2024--present}American Astronomical Society, Student Member}
-    \Description{\MarginText{2024--present}American Physical Society, Student Member}
-
-    \vspace{1em}
-
-    \needspace{8\baselineskip} % keep this short section on one page
-    \spacedlowsmallcaps{Outreach}\vspace{1em}
-
-    \Description{\MarginText{2023--2024}Starlight Over Street Light}
-    \Description{\MarginText{2022}UC Santa Cruz Physics Outreach Taskforce}
-    \Description{\MarginText{2022}Science Internship Program Mentor}
-    \Description{\MarginText{2022}UC Santa Cruz Physics Mentoring Program Mentor}
-
-
-    % \Description{\MarginText{2022 Spring}I am a member of a team at UC Santa Cruz dedicated to broaden the impact of physics research and serve the underprivledged communities in physics.}
-
-    %----------------------------------------------------------------------------------------
-
-    \vspace{1em}
-
-    \needspace{4\baselineskip} % keep the heading with its entry
-    \spacedlowsmallcaps{Media Coverage}\vspace{1em}
-
-    \Description{\MarginText{mar. 2025}\textbf{Astrobites}, Daily Paper Summary of Zhou et al.\ 2024 (Phys.\ Rev.\ D)\newline
-        \textit{\href{https://astrobites.org/2025/03/29/cluster-lens-debias/}{Less than meets the eye: measuring the bias in galaxy cluster observations}}}
-
-    \vspace{1em}
-
-    \needspace{6\baselineskip}
-    \spacedlowsmallcaps{Collaboration Service}\vspace{1em}
-
-    \Description{\MarginText{jun. 2026--present}LSST DESC Speaker's Bureau}
-    \Description{\MarginText{2025, 2026}LSST DESC Collaboration Council Nomination Committee (Chair, 2026)}
-    \Description{\MarginText{jul. 2022--present}LSST DESC Mentoring Committee}
-    \Description{\MarginText{apr.2022--may.2025}DES Early Career Scientists Committee (Chair, may 2024 -- may 2025)}
-
-    \vspace{1em}
-
-    \needspace{6\baselineskip}
-    \spacedlowsmallcaps{Seminar \& Meeting Organization}\vspace{1em}
-
-    \Description{\MarginText{feb. 2027}SOC, LSST DESC 2027 Virtual Meeting}
-    \Description{\MarginText{2025 Winter}Physics Department Colloquium Committee, UC Santa Cruz}
-    \Description{\MarginText{sep.2023--jun.2024}Organizer, CosmoGal Seminar, UC Santa Cruz}
-    \Description{\MarginText{jul.2023--jun.2024}Organizer, BCG Seminar, Boise State University}
-    \Description{\MarginText{jan. 2023}LOC, APS Conference for Undergraduate Women in Physics, UC Santa Cruz}
-    \Description{\MarginText{aug. 2022}SOC, LSST DESC 2022 Chicago Meeting}
-
-    \vspace{1em}
-
-    \needspace{4\baselineskip}
-    \spacedlowsmallcaps{Refereeing}\vspace{1em}
-
-    \Description{\MarginText{2024--present}Astronomy \& Astrophysics}
-
-    %------------------------------------------------
-
-    \vspace{1em}
-
-    \needspace{10\baselineskip} % keep this section on one page
-    \spacedlowsmallcaps{Teaching Experience}\vspace{1em}
-
-    \Description{\MarginText{2024 Spring}Application of Quantum Materials (Grader)}
-    \Description{\MarginText{2024 Winter}{Electricity, Magnetism, and Optics (TA)}}
-    \Description{\MarginText{2022 Fall}Quantum Mechanics  (TA)}
-    \Description{\MarginText{2022 Summer}Intermediate Physics Laboratory (TA)}
-    \Description{\MarginText{2022 Spring}Advanced Astrophysics Laboratory (TA)}
-    \Description{\MarginText{3 times}Introductory Physics Laboratory (TA)}
-
-
-    %------------------------------------------------
-
-    % \vspace{1em}
-
-    % \newlength{\langbox} % Create a new length for the length of languages to keep them equally spaced
-    % \settowidth{\langbox}{English} % Length equals the length of "English" - if you have a longer language in your list put it here
-
-    % \Description{\MarginText{Languages}\parbox{\langbox}{\textsc{English}}\ \ $\cdotp$\ \ \ Mothertongue}
-
-    % \vspace{-0.5em} % Negative vertical space to counteract the vertical space between every \Description command
-
-    % \Description{\parbox{\langbox}{\textsc{Spanish}}\ \ $\cdotp$\ \ \ Intermediate (conversationally fluent)}
-
-    % \vspace{-0.5em} % Negative vertical space to counteract the vertical space between every \Description command
-
-    % \Description{\parbox{\langbox}{\textsc{Dutch}}\ \ $\cdotp$\ \ \ Basic (simple words and phrases only)}
-
-    % \vspace{1em} % Negative vertical space to counteract the vertical space between every \Description command
-
-    %------------------------------------------------
-
-    % \Description{\MarginText{Interests}Piano\ \ $\cdotp$\ \ Cooking\ \ $\cdotp$\ \ Running\ \ $\cdotp$\ \ Chess\ \ $\cdotp$\ \ Dancing}
-
-    %----------------------------------------------------------------------------------------
-
-
-
-    %----------------------------------------------------------------------------------------
-
-\end{cv}
+\cvname{Zhou, Conghao}
+
+\cvsection{Last Updated}
+\cvstart\today\par
+
+\cvsection{Contact}
+\cvstart
+\makebox[0.5\linewidth][l]{%
+  \begin{tabular}[t]{@{}l@{}}
+    UC Santa Cruz\\
+    Physics Department\\
+    1156 High Street\\
+    Santa Cruz, CA 95064
+  \end{tabular}}%
+\begin{tabular}[t]{@{}l@{\hspace{0.8em}}l@{}}
+  \textit{email}   & \href{mailto:zhou.conghao@ucsc.edu}{zhou.conghao@ucsc.edu}\\
+  \textit{website} & \href{http://zch.info}{https://zch.info}%
+  \cvcitizenshiprow
+\end{tabular}\par
+
+\cvsection{Research Interests}
+\cvstart{\raggedright dark~matter\cvdot gravitational~lensing\cvdot galaxy~clusters\cvdot
+  large~scale~structure\cvdot shear~calibration\cvdot image~simulation\par}
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION
+%----------------------------------------------------------------------------------------
+
+\cvsection{Education}
+\cventry{Ph.D. in Physics, University of California, Santa Cruz}{Expected 2027}
+\cvline{Thesis: \textit{No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}}
+\cvline{Advisors: Tesla E. Jeltema, Alexie S. Leauthaud}
+\cvgap
+\cventry{B.A. in Physics with Highest Distinction, Duke University}{2020}
+\cvline{Thesis: \textit{Intrinsic Alignment of redMaPPer Clusters in the Dark Energy Survey}}
+\cvline{Advisor: Michael A. Troxel}
+
+%----------------------------------------------------------------------------------------
+%	PUBLICATIONS
+%----------------------------------------------------------------------------------------
+
+\printbibliography[keyword=major, check=noprep, heading=cvpubs, env=cvpubs, prenote=advisees,
+                   title={Science Publications with Major Contributions}]
+
+\printbibliography[keyword=technical, check=noprep, heading=cvpubs, env=cvpubs,
+                   title={Technical Publications with Major Contributions}]
+
+\ifdef{\ShowInPrep}{% private build only; the public CV hides papers in preparation
+\printbibliography[check=onlyprep, heading=cvpubs, env=cvpubs, prenote=advisees,
+                   title={Science Publications in Preparation}]}{}
+
+\printbibliography[keyword=contributing, check=noprep, heading=cvpubs, env=cvpubs,
+                   title={Contributing Author Science Publications}]
+
+\printbibliography[keyword=methodology, check=noprep, heading=cvpubs, env=cvpubs,
+                   title={Contributing Author Methodology Publications}]
+
+%----------------------------------------------------------------------------------------
+%	FUNDING
+%----------------------------------------------------------------------------------------
+
+\cvsection{Competitive Funding}
+\cventry{Chancellor's Dissertation Year Fellowship, UC Santa Cruz, \$33,000}{2026 -- 2027}
+\cventry{Rodney I. McCormick Award, Duke University, \$1,500}{2020}
+
+%----------------------------------------------------------------------------------------
+%	TALKS
+%----------------------------------------------------------------------------------------
+
+\cvsection{Talks}
+\cvtitled{KIPAC, Stanford University and SLAC, Tea Talk}{Nov. 2026}
+  {No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}
+\cvtitled{Kavli IPMU, University of Tokyo, Astro Seminar}{Oct. 2026}
+  {No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}
+\cvtitled{Tsinghua University, Department of Astronomy Seminar}{Aug. 2026}
+  {No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}
+\cvtitled{Tsung-Dao Lee Institute, Astronomy Seminar}{Jul. 2026}
+  {No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}
+\cvtitled{Shanghai Jiao Tong University, Department of Astronomy Seminar}{Jul. 2026}
+  {No Cluster Left Behind: Multiwavelength Cluster Analysis with All the Data}
+\cvtitled{South Pole Telescope Collaboration, Cluster Working Group Meeting}{May 2026}
+  {No Cluster Left Behind: Joint Mass Calibration for DES and SPT Clusters}
+\cvtitled{University of Arizona, Theoretical Astrophysics and Cosmology Seminar}{Dec. 2024}
+  {Cluster Cosmology: Pixel to Object, CMB to Stellar Mass}
+\cvtitled{University of California, Davis, Cosmology Seminar}{Nov. 2024}
+  {Optical Cluster Cosmology: Selection to IA, Pixel to Object}
+\cvtitled{CMB-S4 Collaboration, Cluster AWG Meeting}{Apr. 2024}
+  {Calibrating Optical Selection Bias with Multiwavelength Data}
+\cvtitled{Brown University, Center for the Fundamental Physics of the Universe Seminar}{Mar. 2024}
+  {Cluster Cosmology Beyond Richness}
+\cvtitled{University of Pennsylvania, Journal Club}{Mar. 2024}
+  {Response Clustering Bias}
+\cvtitled{Tsinghua University, Cosmology Seminar}{Oct. 2023}
+  {Intrinsic Alignment in DES Y1 redMaPPer Clusters}
+\cvtitled{Stony Brook University \& Brookhaven National Lab, Cosmology Seminar}{Oct. 2023}
+  {Constraining Optical Selection Bias in Cluster Lensing w/ Multiwavelength Data}
+
+%----------------------------------------------------------------------------------------
+%	TELESCOPE TIME AND OBSERVING
+%----------------------------------------------------------------------------------------
+
+\cvsection{Awarded Telescope Time}
+\cvtitled{W. M. Keck Observatory, KCWI, 2 half nights, Co-I (PI A. Leauthaud)}{2027A}
+  {Resolving the Origin and Feedback of Bright Clumps in Merian Dwarf Galaxies}
+
+\cvsection{Observing Experience}
+\cventry{Dark Energy Spectroscopic Instrument, Mayall 4m at Kitt Peak}{10.5 effective nights}
+\cventry{DECaLS Intermediate Band Imaging Survey, Blanco 4m at CTIO}{3 nights}
+
+%----------------------------------------------------------------------------------------
+%	COLLABORATIONS, SOCIETIES, OUTREACH
+%----------------------------------------------------------------------------------------
+
+\cvsection[7]{Science Collaborations}
+\cventry{Roman Science Collaboration}{2026 -- present}
+\cventry{Rubin Observatory Commissioning, In-Kind Contributor}{2024 -- present}
+\cventry{LSST Galaxies Science Collaboration}{2023 -- present}
+\cventry{LSST Informatics \& Statistics Science Collaboration}{2023 -- present}
+\cventry{LSST Dark Energy Science Collaboration, Full Member since 2024}{2020 -- present}
+\cventry{Dark Energy Spectroscopic Instrument, Sponsored Member}{2020 -- present}
+\cventry{Dark Energy Survey, Student Member}{2018 -- present}
+
+\cvsection[3]{Professional Societies}
+\cventry{Sigma Xi, Member}{2026 -- present}
+\cventry{American Astronomical Society, Student Member}{2024 -- present}
+\cventry{American Physical Society, Student Member}{2024 -- present}
+
+\cvsection{Outreach}
+\cventry{Starlight Over Street Light}{2023 -- 2024}
+\cventry{UC Santa Cruz Physics Outreach Taskforce}{2022}
+\cventry{Science Internship Program Mentor}{2022}
+\cventry{UC Santa Cruz Physics Mentoring Program Mentor}{2022}
+% \cventry{I am a member of a team at UC Santa Cruz dedicated to broaden the impact of physics research and serve the underprivledged communities in physics.}{Spring 2022}
+
+\cvsection{Media Coverage}
+\cvtitled{Astrobites, Daily Paper Summary of Zhou et al.\ 2024 (Phys.\ Rev.\ D)}{Mar. 2025}
+  {\href{https://astrobites.org/2025/03/29/cluster-lens-debias/}{Less than meets the eye: measuring the bias in galaxy cluster observations}}
+
+%----------------------------------------------------------------------------------------
+%	SERVICE
+%----------------------------------------------------------------------------------------
+
+\cvsection{Collaboration Service}
+\cventry{LSST DESC Speaker's Bureau}{Jun. 2026 -- present}
+\cventry{LSST DESC Collaboration Council Nomination Committee (Chair, 2026)}{2025, 2026}
+\cventry{LSST DESC Mentoring Committee}{Jul. 2022 -- present}
+\cventry{DES Early Career Scientists Committee (Chair, May 2024 -- May 2025)}{Apr. 2022 -- May 2025}
+
+\cvsection{Seminar \& Meeting Organization}
+\cventry{SOC, LSST DESC 2027 Virtual Meeting}{Feb. 2027}
+\cventry{Physics Department Colloquium Committee, UC Santa Cruz}{Winter 2025}
+\cventry{Organizer, CosmoGal Seminar, UC Santa Cruz}{Sep. 2023 -- Jun. 2024}
+\cventry{Organizer, BCG Seminar, Boise State University}{Jul. 2023 -- Jun. 2024}
+\cventry{LOC, APS Conference for Undergraduate Women in Physics, UC Santa Cruz}{Jan. 2023}
+\cventry{SOC, LSST DESC 2022 Chicago Meeting}{Aug. 2022}
+
+\cvsection{Refereeing}
+\cventry{Astronomy \& Astrophysics}{2024 -- present}
+
+% \cvsection{Student Mentored}
+% \cventry{APS Conference for Undergraduate Women in Physics at UC Santa Cruz Local Organizing Committee}{Jan. 2023}
+% \cventry{Science Internship Program}{Summer 2022}
+% \cvline{In this program, I will work with a group of high school students on the Dark Energy Survey Y6 Modeling Choice for 8 Weeks}
+% \cventry{UC Santa Cruz SPS Mentor}{Spring 2022}
+% \cvline{I am mentoring UC Santa Cruz undergraduate Neil Goswami on graduate school application and research topic choice}
+
+% \cvsection{Mentoring}
+% \cventry{Tian Xie. Then high school. Now}{Summer 2022}
+% \cventry{Joint Stony Brook University/ Brookhaven National Lab Cosmology Seminar}{Oct. 2023}
+
+%----------------------------------------------------------------------------------------
+%	TEACHING
+%----------------------------------------------------------------------------------------
+
+\cvsection[6]{Teaching Experience}
+\cventry{Application of Quantum Materials (Grader)}{Spring 2024}
+\cventry{Electricity, Magnetism, and Optics (TA)}{Winter 2024}
+\cventry{Quantum Mechanics (TA)}{Fall 2022}
+\cventry{Intermediate Physics Laboratory (TA)}{Summer 2022}
+\cventry{Advanced Astrophysics Laboratory (TA)}{Spring 2022}
+\cventry{Introductory Physics Laboratory (TA)}{3 times}
 
 \end{document}
