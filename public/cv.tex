@@ -90,7 +90,7 @@
 % (with a "Marginpar moved" warning) instead of printing the two over each other.
 \newcommand*{\cvheadfont}{\normalsize\scshape\raggedright\hyphenpenalty=10000\relax}
 \newcommand*{\cvpendinghead}{}
-\newlength{\cvsectionskip}\setlength{\cvsectionskip}{7pt plus 2pt}
+\newlength{\cvsectionskip}\setlength{\cvsectionskip}{12pt plus 2pt}
 % \cvsection[n]{Title} keeps the title and the first n lines on one page (default 4)
 \newcommand{\cvsection}[2][4]{%
   \par\addvspace{\cvsectionskip}\needspace{#1\baselineskip}%
@@ -113,7 +113,7 @@
 % \cvline{text} is a further line of the same entry (thesis, advisor, talk title)
 \newcommand{\cvline}[1]{\par\nopagebreak\noindent#1\par}
 % A little room after an entry of more than one line
-\newcommand{\cvgap}{\par\addvspace{3pt plus 1pt}}
+\newcommand{\cvgap}{\par\addvspace{5pt plus 1pt}}
 % \cvtitled{text}{date}{title} is an entry with an italic title on the next line
 \newcommand{\cvtitled}[3]{\cventry{#1}{#2}\cvline{\textit{#3}}\cvgap}
 % Separator for lists of keywords, where a line may break after the dot
@@ -265,7 +265,7 @@
 % in the left column beside the first item
 \defbibenvironment{cvpubs}
   {\begin{enumerate}[label=\arabic*., align=right, labelwidth=1.3em, labelsep=0.45em,
-                     leftmargin=1.75em, itemsep=2pt plus 1pt, topsep=0pt, partopsep=0pt, parsep=0pt]}
+                     leftmargin=1.75em, itemsep=5pt plus 1pt, topsep=0pt, partopsep=0pt, parsep=0pt]}
   {\end{enumerate}}
   {\item\leavevmode\cvflushhead}
 \renewcommand*{\bibfont}{\normalsize\interlinepenalty=10000\relax}
@@ -416,15 +416,16 @@
   {Resolving the Origin and Feedback of Bright Clumps in Merian Dwarf Galaxies}
 
 \cvsection{Observing Experience}
-\cventry{Dark Energy Spectroscopic Instrument, Mayall 4m at Kitt Peak}{10.5 effective nights}
+\cventry{Dark Energy Spectroscopic Instrument, Mayall 4m at Kitt Peak}{10.5 nights}
 \cventry{DECaLS Intermediate Band Imaging Survey, Blanco 4m at CTIO}{3 nights}
 
 %----------------------------------------------------------------------------------------
 %	COLLABORATIONS, SOCIETIES, OUTREACH
 %----------------------------------------------------------------------------------------
 
-\cvsection[7]{Science Collaborations}
+\cvsection[8]{Science Collaborations}
 \cventry{Roman Science Collaboration}{2026 -- present}
+\cventry{LSST Stars, Milky Way \& Local Volume Science Collaboration}{2026 -- present}
 \cventry{Rubin Observatory Commissioning, In-Kind Contributor}{2024 -- present}
 \cventry{LSST Galaxies Science Collaboration}{2023 -- present}
 \cventry{LSST Informatics \& Statistics Science Collaboration}{2023 -- present}
@@ -432,8 +433,7 @@
 \cventry{Dark Energy Spectroscopic Instrument, Sponsored Member}{2020 -- present}
 \cventry{Dark Energy Survey, Student Member}{2018 -- present}
 
-\cvsection[3]{Professional Societies}
-\cventry{Sigma Xi, Member}{2026 -- present}
+\cvsection[2]{Professional Societies}
 \cventry{American Astronomical Society, Student Member}{2024 -- present}
 \cventry{American Physical Society, Student Member}{2024 -- present}
 
