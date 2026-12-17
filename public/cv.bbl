@@ -1531,7 +1531,7 @@
       \endverb
       \keyw{methodology}
     \endentry
-    \entry{zhou2026anacal}{misc}{maxbibnames=2,minbibnames=2}
+    \entry{zhou2026anacal}{article}{maxbibnames=2,minbibnames=2}
       \name{author}{15}{}{%
         {{hash=806ddb300b1047f625fa4adf13e00ba9}{%
            family={Zhou},
@@ -1625,8 +1625,10 @@
       \field{day}{19}
       \field{eprintclass}{astro-ph.CO}
       \field{eprinttype}{arxiv}
+      \field{journaltitle}{The Astrophysical Journal}
       \field{month}{6}
-      \field{note}{submitted to Astrophys. J.}
+      \field{pubstate}{inpress}
+      \field{shortjournal}{Astrophys. J.}
       \field{title}{Accurate Galaxy Cluster Shear and Mass Calibration for LSST with AnaCal}
       \field{year}{2026}
       \field{dateera}{ce}

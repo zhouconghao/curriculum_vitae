@@ -3,7 +3,7 @@
 %
 %	Compact layout in the style of the classic res.cls CVs. Section titles are in small
 %	caps in a narrow left column, each entry starts beside them with its date flush right,
-%	and the type is Times at 10pt on A4. The text block is the right-hand column, and the
+%	and the type is Palatino at 10pt on A4. The text block is the right-hand column, and the
 %	section titles sit in the (reversed) margin.
 %
 %	Builds
@@ -22,7 +22,7 @@
 \fi
 
 \usepackage[T1]{fontenc}
-\usepackage{newtxtext,newtxmath} % Times
+\usepackage{newpxtext,newpxmath} % Palatino, with matching math
 \usepackage{xcolor}
 \usepackage{etoolbox}
 \usepackage{needspace}
@@ -181,8 +181,9 @@
   \gappto\cvpendinghead{\par\vspace{3pt}\normalfont\cvsmall
     \textsuperscript{\dag}\,student advised or co-advised}}}
 
-% Entry layout, run in as in the classic CVs
-%   Authors, Title in italics. <linked venue> [arXiv], note.
+% Entry layout, the title on the first line and the authors on the next
+%   Title in italics
+%   Authors. <linked venue> [arXiv], note.
 \DeclareFieldFormat*{title}{#1}
 \DeclareFieldFormat{cvtitle}{\mkbibemph{#1}}
 \DeclareFieldFormat{note}{\mkbibemph{#1}}
@@ -249,9 +250,9 @@
     {\printfield{pubstate}}}
 
 \newbibmacro*{cv:entry}{%
-  \printnames{author}%
-  \setunit{\addcomma\space}%
   \printtext[cvtitle]{\printfield{title}}%
+  \setunit{\newline}% the authors start a new line
+  \printnames{author}%
   \ifnovenue{\setunit{\addcomma\space}}{\setunit{\addperiod\space}}%
   \usebibmacro{cv:venue}%
   \newunit
@@ -332,7 +333,8 @@
 
 \cvsection{Research Interests}
 \cvstart{\raggedright dark~matter\cvdot gravitational~lensing\cvdot galaxy~clusters\cvdot
-  large~scale~structure\cvdot shear~calibration\cvdot image~simulation\par}
+  large~scale~structure\cvdot shear~calibration\cvdot image~simulation\cvdot
+  low-surface-brightness~science\par}
 
 %----------------------------------------------------------------------------------------
 %	EDUCATION
