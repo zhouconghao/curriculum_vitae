@@ -58,7 +58,7 @@
       \verb{url}
       \verb https://www.dropbox.com/scl/fi/05xmzcl6ncpdnf7rq1394/response_bias_zhou.pdf?rlkey=ksj7ewww7muobiwfj2vkfs4fg&dl=0
       \endverb
-      \keyw{major}
+      \keyw{major,firstauthor}
     \endentry
     \entry{steelberg2026lbcm}{unpublished}{}
       \name{author}{4}{}{%
@@ -96,7 +96,7 @@
       \field{pubstate}{inpreparation}
       \field{title}{Constraints on Baryonification with DES $\times$ {eROSITA} Clusters}
       \true{nocite}
-      \keyw{major}
+      \keyw{major,studentled}
       \annotation{item}{author}{default}{1}{}{0}{student}
     \endentry
     \entry{zhou_prep_sidm}{unpublished}{}
@@ -138,7 +138,7 @@
       \field{pubstate}{inpreparation}
       \field{title}{Joint {HI} + Lensing Constraints on {SIDM} from Merian, {DESI}, and {FASHI}}
       \true{nocite}
-      \keyw{major}
+      \keyw{major,firstauthor}
     \endentry
     \entry{zhou_prep_rubintransfer}{unpublished}{}
       \true{moreauthor}
@@ -224,7 +224,7 @@
       \field{pubstate}{inpreparation}
       \field{title}{Radially Dependent Stellar Mass to Halo Mass Relation from DESI Y1 Data}
       \true{nocite}
-      \keyw{major}
+      \keyw{major,firstauthor}
     \endentry
     \entry{zhou_prep_rubinlsbg}{unpublished}{}
       \true{moreauthor}
@@ -259,7 +259,7 @@
       \field{pubstate}{inpreparation}
       \field{title}{Rubin Foundation Low Surface Brightness Galaxy Catalog: High Purity {LSBGs} from Rubin {DP2}}
       \true{nocite}
-      \keyw{major}
+      \keyw{major,firstauthor}
     \endentry
     \entry{zhou_prep_meriandr2}{unpublished}{}
       \true{moreauthor}
@@ -310,7 +310,7 @@
       \field{pubstate}{inpreparation}
       \field{title}{Second Data Release of the Merian Survey: Medium-Band-Selected Dwarf Photometry and Redshifts over 877 deg$^2$}
       \true{nocite}
-      \keyw{major}
+      \keyw{major,firstauthor}
     \endentry
     \entry{zhou_prep_cellcoadds}{unpublished}{}
       \true{moreauthor}
@@ -340,7 +340,7 @@
       \field{pubstate}{inpreparation}
       \field{title}{Testing Survey Transfer Function Estimation from Rubin Cell-Based Coadds}
       \true{nocite}
-      \keyw{major}
+      \keyw{major,firstauthor}
     \endentry
     \entry{wei2026legacyhalos}{unpublished}{}
       \name{author}{8}{}{%
@@ -812,7 +812,7 @@
       \verb{eprint}
       \verb 2611.33522
       \endverb
-      \keyw{major}
+      \keyw{major,firstauthor}
     \endentry
     \entry{xu2026fossil}{misc}{}
       \name{author}{5}{}{%
@@ -1107,7 +1107,7 @@
       \verb{url}
       \verb https://sotn-007.lsst.io/
       \endverb
-      \keyw{technical}
+      \keyw{technical,firstauthor}
     \endentry
     \entry{mandacaruguerra2026merian}{misc}{maxbibnames=1,minbibnames=1}
       \name{author}{12}{}{%
@@ -1487,7 +1487,7 @@
       \verb{eprint}
       \verb 2608.19768
       \endverb
-      \keyw{major}
+      \keyw{major,studentled}
       \annotation{item}{author}{default}{1}{}{0}{student}
     \endentry
     \entry{farahi2026oasis}{misc}{}
@@ -1636,7 +1636,7 @@
       \verb{eprint}
       \verb 2606.21141
       \endverb
-      \keyw{major}
+      \keyw{major,firstauthor}
     \endentry
     \entry{rubin2026dp1}{article}{maxbibnames=1,minbibnames=1}
       \name{author}{331}{}{%
@@ -7087,7 +7087,7 @@
       \verb{url}
       \verb https://sitcomtn-165.lsst.io/
       \endverb
-      \keyw{technical}
+      \keyw{technical,firstauthor}
     \endentry
     \entry{salcedo2025cosmological}{misc}{maxbibnames=1,minbibnames=1}
       \name{author}{10}{}{%
@@ -7768,7 +7768,7 @@
       \verb{eprint}
       \verb 2502.05158
       \endverb
-      \keyw{major}
+      \keyw{major,firstauthor}
     \endentry
     \entry{xu2025outskirt}{article}{maxbibnames=1,minbibnames=1}
       \name{author}{7}{}{%
@@ -8456,7 +8456,7 @@
       \verb{eprint}
       \verb 2312.11789
       \endverb
-      \keyw{major}
+      \keyw{major,firstauthor}
     \endentry
     \entry{gatti2024desy3}{article}{maxbibnames=1,minbibnames=1}
       \name{author}{105}{}{%
@@ -9806,7 +9806,7 @@
       \verb{eprint}
       \verb 2302.12325
       \endverb
-      \keyw{major}
+      \keyw{major,firstauthor}
     \endentry
     \entry{hartley2022desy3}{article}{maxbibnames=1,minbibnames=1}
       \name{author}{119}{}{%

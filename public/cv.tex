@@ -93,8 +93,27 @@
 \newlength{\cvsectionskip}\setlength{\cvsectionskip}{12pt plus 2pt}
 % \cvsection[n]{Title} keeps the title and the first n lines on one page (default 4)
 \newcommand{\cvsection}[2][4]{%
-  \par\addvspace{\cvsectionskip}\needspace{#1\baselineskip}%
+  \par\addvspace{\cvsectionskip}\cvclearhead\needspace{#1\baselineskip}%
   \gdef\cvpendinghead{#2}}
+% When the title of the section above is taller than its section, this section starts lower,
+% so that its own title begins \cvsectionskip below the title above instead of being pushed
+% down beside the wrong entries. LaTeX keeps the bottom of the last marginpar on the page,
+% plus \marginparpush, in \@mparbottom. The first line of this section will sit \baselineskip
+% less \prevdepth below \pagetotal, and the top of its title \ht\strutbox above that line.
+% The penalty brings \pagetotal up to date and allows no page break, and both it and the
+% added space are dropped if the page breaks here.
+\makeatletter
+\newcommand*{\cvclearhead}{%
+  \penalty\@M
+  \dimen@\@mparbottom
+  \advance\dimen@-\marginparpush
+  \advance\dimen@\cvsectionskip
+  \advance\dimen@-\pagetotal
+  \advance\dimen@-\baselineskip
+  \ifdim\prevdepth>\z@\advance\dimen@\prevdepth\fi
+  \advance\dimen@\ht\strutbox
+  \ifdim\dimen@>\z@\vskip\dimen@\fi}
+\makeatother
 \newcommand{\cvflushhead}{%
   \ifdefempty{\cvpendinghead}{}{%
     \marginpar{\cvheadfont\cvpendinghead}%
@@ -153,12 +172,24 @@
 
 % Contributing-author papers show only the first author ("A. Smith et al."),
 % unless I am one of the first three authors. Those list the authors as in the other sections.
+% The papers with major contributions are split into three lists by two extra keywords that
+% are added here and never written in publications.bib. A paper gets `firstauthor` when I am
+% the first author and `studentled` when the first author is marked as a student I advised.
+% Overwrite is needed because every entry already has a keywords field.
 \DeclareSourcemap{
   \maps[datatype=bibtex]{
     \map{
       \step[fieldsource=keywords, match=\regexp{contributing}, final]
       \step[fieldsource=author, notmatch=\regexp{(?s)\A\s*(?:(?:(?!\s+and\s).)+\s+and\s+){0,2}Zhou,\s*C}, final]
       \step[fieldset=options, fieldvalue={maxbibnames=1, minbibnames=1}]
+    }
+    \map[overwrite]{
+      \step[fieldsource=author, match=\regexp{\A\s*Zhou,\s*C}, final]
+      \step[fieldset=keywords, fieldvalue={,firstauthor}, append]
+    }
+    \map[overwrite]{
+      \step[fieldsource=author+an, match=\regexp{\A\s*1\s*=\s*student\s*(;|\Z)}, final]
+      \step[fieldset=keywords, fieldvalue={,studentled}, append]
     }
   }
 }
@@ -278,7 +309,7 @@
 % Papers in preparation (pubstate = {inpreparation}) stay in publications.bib.
 % Public build (cv.tex -> cv.pdf, served on zch.info): papers in preparation are hidden.
 % Private build (cv_private.tex -> cv_private.pdf, for applications): they appear in their own
-% "Science Publications in Preparation" section, after the technical publications.
+% "Science Publications in Preparation" section, after the papers with major contributions.
 \defbibcheck{noprep}{\iffieldequalstr{pubstate}{inpreparation}{\skipentry}{}}
 \defbibcheck{onlyprep}{\iffieldequalstr{pubstate}{inpreparation}{}{\skipentry}}
 \BiblatexSplitbibDefernumbersWarningOff % numbering comes from enumerate, not biblatex
@@ -353,11 +384,21 @@
 %	PUBLICATIONS
 %----------------------------------------------------------------------------------------
 
-\printbibliography[keyword=major, check=noprep, heading=cvpubs, env=cvpubs, prenote=advisees,
-                   title={Science Publications with Major Contributions}]
+\printbibliography[keyword=major, keyword=firstauthor, check=noprep, heading=cvpubs, env=cvpubs,
+                   title={First-Author Science Publications}]
 
-\printbibliography[keyword=technical, check=noprep, heading=cvpubs, env=cvpubs,
-                   title={Technical Publications with Major Contributions}]
+\printbibliography[keyword=technical, keyword=firstauthor, check=noprep, heading=cvpubs,
+                   env=cvpubs, title={First-Author Technical Publications}]
+
+\printbibliography[keyword=major, keyword=studentled, check=noprep, heading=cvpubs, env=cvpubs,
+                   prenote=advisees, title={Student-Led Science Publications}]
+
+\printbibliography[keyword=major, notkeyword=firstauthor, notkeyword=studentled, check=noprep,
+                   heading=cvpubs, env=cvpubs, title={Science Publications with Major Contributions}]
+
+% Empty for now, so neither the title nor the list is printed
+\printbibliography[keyword=technical, notkeyword=firstauthor, check=noprep, heading=cvpubs,
+                   env=cvpubs, title={Technical Publications with Major Contributions}]
 
 \ifdef{\ShowInPrep}{% private build only; the public CV hides papers in preparation
 \printbibliography[check=onlyprep, heading=cvpubs, env=cvpubs, prenote=advisees,
