@@ -400,6 +400,54 @@
       \true{nocite}
       \keyw{major}
     \endentry
+    \entry{tang2026outflows}{article}{}
+      \name{author}{3}{}{%
+        {{hash=7a799eb929e1ccf4254bf0486e9b9e4e}{%
+           family={Tang},
+           familyi={T\bibinitperiod},
+           given={Yimeng},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=fe504e54ccd4f7e0e4e6401c5de77b9c}{%
+           family={Luo},
+           familyi={L\bibinitperiod},
+           given={Yifei},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=806ddb300b1047f625fa4adf13e00ba9}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Conghao},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{f9d225de07970367003ad924e865914f}
+      \strng{fullhash}{f9d225de07970367003ad924e865914f}
+      \strng{bibnamehash}{f9d225de07970367003ad924e865914f}
+      \strng{authorbibnamehash}{f9d225de07970367003ad924e865914f}
+      \strng{authornamehash}{f9d225de07970367003ad924e865914f}
+      \strng{authorfullhash}{f9d225de07970367003ad924e865914f}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{18}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{The Astrophysical Journal Letters}
+      \field{month}{12}
+      \field{shortjournal}{Astrophys. J. Lett.}
+      \field{title}{The Stellar-mass Dependence of Feedback-driven Outflows in DESI DR1 Star-forming Galaxies}
+      \field{volume}{1013}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \true{nocite}
+      \field{pages}{L55}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3847/2041-8213/aec43c
+      \endverb
+      \verb{eprint}
+      \verb 2611.02580
+      \endverb
+      \keyw{major}
+    \endentry
     \entry{luo2026merian}{misc}{maxbibnames=1,minbibnames=1}
       \name{author}{65}{}{%
         {{hash=fe504e54ccd4f7e0e4e6401c5de77b9c}{%
@@ -865,49 +913,6 @@
       \verb 2611.12470
       \endverb
       \keyw{contributing}
-    \endentry
-    \entry{tang2026outflows}{article}{}
-      \name{author}{3}{}{%
-        {{hash=7a799eb929e1ccf4254bf0486e9b9e4e}{%
-           family={Tang},
-           familyi={T\bibinitperiod},
-           given={Yimeng},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=fe504e54ccd4f7e0e4e6401c5de77b9c}{%
-           family={Luo},
-           familyi={L\bibinitperiod},
-           given={Yifei},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=806ddb300b1047f625fa4adf13e00ba9}{%
-           family={Zhou},
-           familyi={Z\bibinitperiod},
-           given={Conghao},
-           giveni={C\bibinitperiod}}}%
-      }
-      \strng{namehash}{f9d225de07970367003ad924e865914f}
-      \strng{fullhash}{f9d225de07970367003ad924e865914f}
-      \strng{bibnamehash}{f9d225de07970367003ad924e865914f}
-      \strng{authorbibnamehash}{f9d225de07970367003ad924e865914f}
-      \strng{authornamehash}{f9d225de07970367003ad924e865914f}
-      \strng{authorfullhash}{f9d225de07970367003ad924e865914f}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{day}{2}
-      \field{eprinttype}{arxiv}
-      \field{journaltitle}{The Astrophysical Journal Letters}
-      \field{month}{11}
-      \field{pubstate}{inpress}
-      \field{shortjournal}{Astrophys. J. Lett.}
-      \field{title}{The Stellar-Mass Dependence of Feedback-Driven Outflows in DESI DR1 Star-Forming Galaxies}
-      \field{year}{2026}
-      \field{dateera}{ce}
-      \true{nocite}
-      \verb{eprint}
-      \verb 2611.02580
-      \endverb
-      \keyw{major}
     \endentry
     \entry{aguena2026clmm}{misc}{}
       \name{author}{19}{}{%
